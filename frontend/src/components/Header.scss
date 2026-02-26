@@ -1,0 +1,78 @@
+@import '../styles/variables';
+@import '../styles/mixins';
+
+.header {
+  background-color: $primary-color;
+  color: white;
+  box-shadow: $shadow-md;
+  position: sticky;
+  top: 0;
+  z-index: $z-dropdown;
+  
+  &__content {
+    @include flex-between;
+    padding: $spacing-md 0;
+    
+    @include respond-to('md') {
+      padding: $spacing-lg 0;
+    }
+  }
+  
+  &__logo {
+    @include flex-center;
+    gap: $spacing-sm;
+    color: white;
+    text-decoration: none;
+    font-weight: $font-weight-bold;
+    font-size: $font-size-lg;
+    
+    @include respond-to('md') {
+      font-size: $font-size-xl;
+    }
+    
+    &:hover {
+      text-decoration: none;
+      opacity: 0.9;
+    }
+  }
+  
+  &__logo-icon {
+    font-size: $font-size-2xl;
+    
+    @include respond-to('md') {
+      font-size: 2rem;
+    }
+  }
+  
+  &__logo-text {
+    display: none;
+    
+    @include respond-to('sm') {
+      display: block;
+    }
+  }
+  
+  &__nav {
+    display: flex;
+    gap: $spacing-md;
+  }
+  
+  &__nav-link {
+    color: white;
+    text-decoration: none;
+    padding: $spacing-sm $spacing-md;
+    border-radius: $radius-md;
+    transition: background-color $transition-base ease;
+    font-weight: $font-weight-medium;
+    @include tap-target;
+    
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      text-decoration: none;
+    }
+    
+    &:active {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+  }
+}

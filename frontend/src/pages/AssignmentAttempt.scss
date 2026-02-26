@@ -1,0 +1,388 @@
+@import '../styles/variables';
+@import '../styles/mixins';
+
+.assignment-attempt {
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 $spacing-md;
+    
+    @include respond-to('md') {
+      flex-direction: row;
+      padding: 0 $spacing-lg;
+      gap: $spacing-xl;
+    }
+  }
+  
+  &__left {
+    @include flex-column;
+    gap: $spacing-md;
+    flex: 1;
+    
+    @include respond-to('md') {
+      max-width: 500px;
+    }
+  }
+  
+  &__right {
+    @include flex-column;
+    gap: $spacing-md;
+    flex: 1;
+  }
+  
+  &__header {
+    @include card;
+    padding: $spacing-md;
+    
+    @include respond-to('md') {
+      padding: $spacing-lg;
+    }
+  }
+  
+  &__back {
+    @include button-secondary;
+    margin-bottom: $spacing-md;
+    padding: $spacing-sm $spacing-md;
+    font-size: $font-size-sm;
+  }
+  
+  &__title {
+    font-size: $font-size-xl;
+    margin-bottom: $spacing-sm;
+    
+    @include respond-to('md') {
+      font-size: $font-size-2xl;
+    }
+  }
+  
+  &__content {
+    @include card;
+    @include flex-column;
+    gap: $spacing-md;
+    max-height: 400px;
+    overflow-y: auto;
+    @include custom-scrollbar;
+    
+    @include respond-to('md') {
+      max-height: 500px;
+    }
+  }
+}
+
+.difficulty-badge {
+  display: inline-block;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $radius-md;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  
+  &--easy {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: $easy-color;
+  }
+  
+  &--medium {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: $medium-color;
+  }
+  
+  &--hard {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: $hard-color;
+  }
+}
+
+.tabs {
+  display: flex;
+  gap: $spacing-xs;
+  background-color: $bg-primary;
+  padding: $spacing-sm;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  
+  &__button {
+    flex: 1;
+    padding: $spacing-sm $spacing-md;
+    background-color: transparent;
+    border: none;
+    border-radius: $radius-md;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $text-secondary;
+    cursor: pointer;
+    transition: all $transition-base ease;
+    @include tap-target;
+    
+    @include respond-to('md') {
+      font-size: $font-size-base;
+    }
+    
+    &:hover {
+      background-color: $bg-secondary;
+      color: $text-primary;
+    }
+    
+    &--active {
+      background-color: $primary-color;
+      color: white;
+      
+      &:hover {
+        background-color: $primary-dark;
+      }
+    }
+  }
+}
+
+.question-panel,
+.schema-panel,
+.sample-panel {
+  &__title {
+    font-size: $font-size-lg;
+    margin-bottom: $spacing-md;
+    color: $text-primary;
+  }
+  
+  &__text {
+    color: $text-secondary;
+    line-height: 1.6;
+  }
+  
+  &__table {
+    margin-bottom: $spacing-lg;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+    
+    h4 {
+      font-size: $font-size-base;
+      color: $primary-color;
+      margin-bottom: $spacing-sm;
+      font-weight: $font-weight-semibold;
+    }
+    
+    pre {
+      background-color: $bg-secondary;
+      padding: $spacing-md;
+      border-radius: $radius-md;
+      font-size: $font-size-sm;
+      overflow-x: auto;
+      margin: 0;
+    }
+  }
+}
+
+.data-table-wrapper {
+  overflow-x: auto;
+  margin-top: $spacing-sm;
+  @include custom-scrollbar;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $font-size-sm;
+  
+  @include respond-to('md') {
+    font-size: $font-size-base;
+  }
+  
+  thead {
+    background-color: $bg-secondary;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  
+  th {
+    padding: $spacing-sm $spacing-md;
+    text-align: left;
+    font-weight: $font-weight-semibold;
+    color: $text-primary;
+    border-bottom: 2px solid $border-color;
+    white-space: nowrap;
+  }
+  
+  td {
+    padding: $spacing-sm $spacing-md;
+    border-bottom: 1px solid $border-color;
+    color: $text-secondary;
+    
+    &:first-child {
+      font-weight: $font-weight-medium;
+    }
+  }
+  
+  tbody tr {
+    &:hover {
+      background-color: rgba($primary-light, 0.05);
+    }
+    
+    &:last-child td {
+      border-bottom: none;
+    }
+  }
+}
+
+.editor-section {
+  @include card;
+  padding: 0;
+  overflow: hidden;
+  
+  &__header {
+    @include flex-between;
+    padding: $spacing-md;
+    background-color: $bg-secondary;
+    border-bottom: 1px solid $border-color;
+    
+    @include respond-to('md') {
+      padding: $spacing-lg;
+    }
+    
+    h3 {
+      margin: 0;
+      font-size: $font-size-lg;
+    }
+  }
+  
+  &__actions {
+    display: flex;
+    gap: $spacing-sm;
+    flex-wrap: wrap;
+  }
+}
+
+.editor-wrapper {
+  border: 1px solid $border-color;
+  border-radius: 0;
+  overflow: hidden;
+  
+  @include respond-to('md') {
+    min-height: 300px;
+  }
+}
+
+.btn {
+  @include button-base;
+  @include focus-visible;
+  
+  &--primary {
+    @include button-primary;
+  }
+  
+  &--secondary {
+    @include button-secondary;
+  }
+  
+  &--sm {
+    padding: $spacing-xs $spacing-sm;
+    font-size: $font-size-sm;
+  }
+}
+
+.hint-box {
+  @include card;
+  background-color: #fef3c7;
+  border-left: 4px solid $warning-color;
+  padding: $spacing-md;
+  
+  &__header {
+    @include flex-center;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-sm;
+    justify-content: flex-start;
+  }
+  
+  &__icon {
+    font-size: $font-size-xl;
+  }
+  
+  &__title {
+    font-weight: $font-weight-semibold;
+    color: #92400e;
+    font-size: $font-size-base;
+  }
+  
+  &__content {
+    color: #92400e;
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
+.error-box {
+  @include card;
+  background-color: #fee2e2;
+  border-left: 4px solid $error-color;
+  padding: $spacing-md;
+  
+  &__header {
+    @include flex-center;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-sm;
+    justify-content: flex-start;
+  }
+  
+  &__icon {
+    font-size: $font-size-xl;
+  }
+  
+  &__title {
+    font-weight: $font-weight-semibold;
+    color: #991b1b;
+    font-size: $font-size-base;
+  }
+  
+  &__content {
+    color: #991b1b;
+    line-height: 1.6;
+    margin: 0;
+    font-family: $font-mono;
+    font-size: $font-size-sm;
+  }
+}
+
+.results-section {
+  @include card;
+  padding: 0;
+  overflow: hidden;
+  
+  &__header {
+    @include flex-between;
+    padding: $spacing-md;
+    background-color: $bg-secondary;
+    border-bottom: 1px solid $border-color;
+    
+    @include respond-to('md') {
+      padding: $spacing-lg;
+    }
+    
+    h3 {
+      margin: 0;
+      font-size: $font-size-lg;
+    }
+  }
+  
+  &__meta {
+    font-size: $font-size-sm;
+    color: $text-secondary;
+    font-weight: $font-weight-medium;
+  }
+  
+  &__empty {
+    padding: $spacing-xl;
+    text-align: center;
+    color: $text-secondary;
+  }
+  
+  .data-table-wrapper {
+    margin: 0;
+    max-height: 400px;
+    overflow: auto;
+  }
+}

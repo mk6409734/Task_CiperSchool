@@ -1,0 +1,102 @@
+@import '../styles/variables';
+@import '../styles/mixins';
+
+.assignment-card {
+  @include card;
+  display: block;
+  text-decoration: none;
+  color: $text-primary;
+  transition: all $transition-base ease;
+  cursor: pointer;
+  border: 2px solid transparent;
+  
+  &:hover {
+    text-decoration: none;
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+    border-color: $primary-light;
+  }
+  
+  &:active {
+    transform: translateY(-2px);
+  }
+  
+  &__header {
+    @include flex-between;
+    align-items: flex-start;
+    margin-bottom: $spacing-md;
+    gap: $spacing-md;
+  }
+  
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    margin: 0;
+    flex: 1;
+    
+    @include respond-to('md') {
+      font-size: $font-size-xl;
+    }
+  }
+  
+  &__difficulty {
+    display: inline-block;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $radius-md;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    
+    &--easy {
+      background-color: rgba(16, 185, 129, 0.1);
+      color: $easy-color;
+    }
+    
+    &--medium {
+      background-color: rgba(245, 158, 11, 0.1);
+      color: $medium-color;
+    }
+    
+    &--hard {
+      background-color: rgba(239, 68, 68, 0.1);
+      color: $hard-color;
+    }
+  }
+  
+  &__description {
+    color: $text-secondary;
+    margin-bottom: $spacing-md;
+    line-height: 1.6;
+  }
+  
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-md;
+  }
+  
+  &__tag {
+    display: inline-block;
+    padding: $spacing-xs $spacing-sm;
+    background-color: $bg-secondary;
+    color: $text-secondary;
+    border-radius: $radius-sm;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+  }
+  
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: $spacing-lg;
+  }
+  
+  &__cta {
+    color: $primary-color;
+    font-weight: $font-weight-medium;
+    font-size: $font-size-sm;
+  }
+}

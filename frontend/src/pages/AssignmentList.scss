@@ -1,0 +1,41 @@
+@import '../styles/variables';
+@import '../styles/mixins';
+
+.assignment-list {
+  &__header {
+    text-align: center;
+    margin-bottom: $spacing-2xl;
+  }
+  
+  &__title {
+    color: $text-primary;
+    margin-bottom: $spacing-md;
+  }
+  
+  &__subtitle {
+    color: $text-secondary;
+    font-size: $font-size-lg;
+    margin-bottom: 0;
+  }
+  
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-lg;
+    
+    @include respond-to('sm') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @include respond-to('lg') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  &__empty {
+    @include card;
+    text-align: center;
+    color: $text-secondary;
+    padding: $spacing-2xl;
+  }
+}

@@ -458,68 +458,6 @@ This project addresses all evaluation criteria:
 - ✅ Hints without revealing solutions
 - ✅ Error handling and fallbacks
 
-## 📊 Data-Flow Diagram
-
-```
-USER INTERACTION FLOW:
-
-1. User clicks "Execute Query"
-   ↓
-2. Frontend: AssignmentAttempt component
-   - Validates query is not empty
-   - Calls queryAPI.execute()
-   ↓
-3. API Service (services/api.js)
-   - Makes POST request to backend
-   - Endpoint: /api/queries/execute
-   ↓
-4. Backend: routes/queries.js
-   - Receives request
-   - Passes to queryValidator
-   ↓
-5. Utils: queryValidator.js
-   - Validates SQL syntax
-   - Checks for dangerous operations
-   - Sanitizes query
-   ↓
-6. Query Execution (routes/queries.js)
-   - Executes query on PostgreSQL
-   - Times execution
-   - Formats results
-   ↓
-7. Response Flow
-   - Backend sends JSON response
-   - Status: success/error
-   - Data: columns, rows, executionTime
-   ↓
-8. Frontend Updates
-   - State update in React
-   - Results displayed in UI
-   - Error handling if needed
-   ↓
-9. User sees results in table format
-
-HINT GENERATION FLOW:
-
-1. User clicks "Get Hint"
-   ↓
-2. Frontend: Makes API call with assignment context
-   ↓
-3. Backend: routes/hints.js
-   - Fetches assignment from MongoDB
-   - Prepares context (question, schema, user query)
-   ↓
-4. Utils: hintService.js
-   - Formats prompt for LLM
-   - Calls OpenAI API
-   - Implements retry logic
-   ↓
-5. LLM Response
-   - Returns educational hint
-   - No solution revealed
-   ↓
-6. Frontend displays hint to user
-```
 
 ## 🔐 Security Features
 
@@ -581,14 +519,3 @@ MIT License - feel free to use this project for learning purposes.
 ## 👥 Contributing
 
 This is an assignment project, but feedback and suggestions are welcome!
-
-## 📞 Support
-
-For questions or issues:
-- Check the documentation above
-- Review the code comments
-- Contact: support@cipherschools.com
-
----
-
-Built with ❤️ for CipherSchools Full-Stack Assignment
